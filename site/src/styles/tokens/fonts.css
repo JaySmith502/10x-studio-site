@@ -1,2 +1,6 @@
-/* 10x Studio webfonts. Funnel Display / Funnel Sans: one committed family. Martian Mono: dimension labels only. */
-@import url('https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;600;800&family=Funnel+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Martian+Mono:wght@400;500&display=swap');
+/* 10x Studio webfonts, self-hosted from /fonts/ (SIL OFL 1.1, see public/fonts/OFL.txt). No third-party requests.
+   Funnel Display / Funnel Sans: one committed family. Martian Mono: dimension labels only. Variable weight, latin subset. */
+@font-face { font-family: 'Funnel Display'; src: url('/fonts/funnel-display.woff2') format('woff2'); font-weight: 300 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Funnel Sans'; src: url('/fonts/funnel-sans.woff2') format('woff2'); font-weight: 300 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Funnel Sans'; src: url('/fonts/funnel-sans-italic.woff2') format('woff2'); font-weight: 300 800; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Martian Mono'; src: url('/fonts/martian-mono.woff2') format('woff2'); font-weight: 100 800; font-style: normal; font-display: swap; }

@@ -1,0 +1,239 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import PiiiName from '../../../components/PiiiName.astro';
+import '../../../styles/piii.css';
+---
+<Base
+  title="PiiI Desktop: redact client files locally, then put the real values back"
+  description="PiiI Desktop redacts personal data from Excel, Word, PDF and CSV files on your own machine, keeps every placeholder in an encrypted local vault, and restores the real values into AI-drafted documents. A paid edition from 10x Studio."
+>
+  <div class="grid-bg">
+    <section class="mk-wrap piii-hero" id="top">
+      <div class="copy">
+        <div class="meta"><span class="tag">Runs locally</span><span class="dim">Paid · Set up for your team</span></div>
+        <h1 class="mk-h1">Scrub the file.<br /><mark>Bring it back.</mark></h1>
+        <p class="lede">PiiI Desktop finds the personal data in your Excel, Word, PDF and CSV files and swaps each value for a placeholder, on your own machine. An encrypted vault puts the real values back into whatever the AI writes.</p>
+        <div class="ctas">
+          <a class="mk-btn mk-btn--primary mk-btn--lg" href="/contact/">Request a demo <Icon name="arrow-right" size={18} /></a>
+          <a class="mk-btn mk-btn--lg" href="#compare">Desktop or Chrome?</a>
+        </div>
+      </div>
+
+      <div class="hero__art">
+        <div class="box">
+          <div class="box__bar"><span class="box__title">claim-notes.docx</span></div>
+          <div class="box__body">
+            <p class="box__label dim">Found in this file</p>
+            <div class="box__prompt"><span class="pii">Grace Okafor</span> called on Monday about her claim. SSN <span class="pii">123-45-6789</span>, cell <span class="pii">(212) 555-1234</span>.</div>
+            <p class="box__label box__aliases-label dim">Placeholders from the vault</p>
+            <div class="box__aliases"><span class="chip">[NAME-K7QX2M9PDA]</span><span class="chip">[SSN-R4WD8NVT2H]</span><span class="chip">[PHONE-M2C9XQ7LBE]</span></div>
+          </div>
+          <div class="box__foot">
+            <span class="box__meta">100% local</span>
+            <button class="mk-btn mk-btn--primary mk-btn--sm" type="button">Scrub file <Icon name="arrow-right" size={14} /></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="titleblock">
+        <div>File types<b>6</b></div>
+        <div>Files per batch<b>2,000</b></div>
+        <div>Cloud services<b>0</b></div>
+        <div>Placeholders<b>One per value, for good</b></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="mk-wrap">
+    <section class="part" id="how">
+      <span class="part-no">01</span>
+      <div class="part-body">
+        <h2 class="mk-h2">Redact, use the AI, rehydrate.</h2>
+        <p class="lede">Scrub a client spreadsheet, have a model draft the letters, and get the letters back with real names filled in. The real values never leave your machine.</p>
+        <ol class="steps">
+          <li><h3>Redact</h3><p>Drop up to 2,000 files. Review what it found, untick anything you want to keep, add extra values to hide, and scrub.</p></li>
+          <li><h3>Use any AI</h3><p>The scrubbed file carries placeholders like <span class="ph">[NAME-K7QX2M9PDA]</span> instead of names, SSNs and phone numbers. Hand it to whichever model you use.</p></li>
+          <li><h3>Rehydrate</h3><p>Drop what the AI wrote on the Rehydrate tab. The real values go back in, even when the file type changed from CSV to a Word letter.</p></li>
+          <li><h3>Stay consistent</h3><p>One value keeps one placeholder. &ldquo;Smith, John&rdquo; and &ldquo;John Smith&rdquo; share it, and a client redacted once is caught in every later file.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="part" id="vault">
+      <span class="part-no">02</span>
+      <div class="part-body">
+        <h2 class="mk-h2">Reversible, without a cloud.</h2>
+        <p class="lede">The vault is an encrypted file on your machine. It is what lets redacted files go out and real values come back. An install with no settings sends nothing anywhere.</p>
+        <table class="spec">
+          <thead><tr><th scope="col">Property</th><th scope="col">How</th></tr></thead>
+          <tbody>
+            <tr><td>Encrypted at rest</td><td>Each value and its placeholder are encrypted together with AES-GCM. The vault file holds nothing readable, and only its owner can open it.</td></tr>
+            <tr><td>Placeholders work like keys</td><td>Each suffix is 10 random characters, about 50 bits. Nobody can guess one, so only someone holding a placeholder can rehydrate its value.</td></tr>
+            <tr><td>True redaction in PDFs</td><td>Values are removed from the document, not covered with a black box. Scanned pages are read with OCR, and Excel keeps its formulas, styles and pivots.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="part">
+      <span class="part-no">03</span>
+      <div class="part-body">
+        <div class="part-head">
+          <h2 class="mk-h2">Six file types. Nine kinds of PII.</h2>
+          <span class="dim">Rules + local NER + the vault</span>
+        </div>
+        <span class="sub dim">File types</span>
+        <div class="cells cells--6">
+          {['Excel', 'Word', 'PDF, with OCR', 'CSV', 'Text', 'Markdown'].map((t) => <span>{t}</span>)}
+        </div>
+        <span class="sub dim">PII types</span>
+        <div class="cells cells--3">
+          {['Name', 'SSN', 'ITIN', 'EIN', 'Phone', 'Email', 'Date of birth', 'Address', 'Account number'].map((t) => <span>{t}</span>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id="compare">
+      <span class="part-no">04</span>
+      <div class="part-body">
+        <h2 class="mk-h2">Two editions. Different jobs.</h2>
+        <p class="lede">The free Chrome extension protects what you type into an AI chat. PiiI Desktop protects the files your team works from, and gets the real values back.</p>
+        <div class="compare-wrap">
+          <table class="spec compare">
+            <thead><tr><td></td><th scope="col">PiiI for Chrome<span class="dim">Free, open source</span></th><th scope="col">PiiI Desktop<span class="dim">Paid, for teams</span></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Protects</th><td>Prompts and attachments on ChatGPT, Claude, Gemini, Copilot, Perplexity and DeepSeek</td><td>Excel, Word, PDF, CSV, text and Markdown files</td></tr>
+              <tr><th scope="row">Runs</th><td>Inside your browser tab</td><td>On your own computer, Windows, Mac or Linux</td></tr>
+              <tr><th scope="row">Placeholders</th><td>Short aliases like <span class="ph">NAME_1</span>, per conversation</td><td>Stable placeholders like <span class="ph">[NAME-K7QX2M9PDA]</span>, the same for a value every time</td></tr>
+              <tr><th scope="row">Reversible</th><td>No</td><td>Yes. Rehydrate restores real values in any supported file, including AI-drafted ones</td></tr>
+              <tr><th scope="row">Volume</th><td>One message at a time</td><td>Up to 2,000 files per batch, with a report</td></tr>
+              <tr><th scope="row">Price</th><td>Free, MIT licence</td><td>Paid. We set it up and support it for your team</td></tr>
+              <tr><th scope="row">Get it</th><td><a href="/piii/">PiiI for Chrome</a></td><td><a href="/contact/">Request a demo</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="piii-note dim">PiiI Desktop reduces the personal data in your files; no detector is perfect, so review the findings before you share a file.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="cta-band">
+    <div class="cta-band-inner">
+      <h2>See it on <span class="accent">your own files.</span></h2>
+      <a class="mk-btn mk-btn--yellow mk-btn--lg" href="/contact/">Request a demo <Icon name="arrow-right" size={18} /></a>
+    </div>
+  </section>
+
+  <script>
+  // Hero mini-game: PII flies in from the corner; shoot it and it turns into a vault placeholder.
+  (() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const art = document.querySelector('.hero__art');
+    const title = art.querySelector('.box__title');
+    const prompt = art.querySelector('.box__prompt');
+    const meta = art.querySelector('.box__meta');
+    const scrub = art.querySelector('.box__foot .mk-btn');
+    // Obviously fake values only.
+    const FILES = [
+      ['claim-notes.docx', [['NAME', 'Grace Okafor'], ' called on Monday about her claim. SSN ', ['SSN', '123-45-6789'], ', cell ', ['PHONE', '(212) 555-1234'], '.']],
+      ['payroll-q3.xlsx', ['Row 14: ', ['NAME', 'Daniel Reyes'], ', EIN ', ['EIN', '12-3456789'], ', direct deposit to ', ['ACCOUNT', '000123456789'], '.']],
+      ['intake-form.pdf', [['NAME', 'Priya Natarajan'], ', born ', ['DOB', '04/17/1986'], '. Email ', ['EMAIL', 'priya@example.com'], ', mail to ', ['ADDRESS', '42 Elm St, Springfield'], '.']],
+    ];
+    const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const placeholder = type => `[${type}-${Array.from(crypto.getRandomValues(new Uint8Array(10)), b => ABC[b % 32]).join('')}]`;
+    const span = (className, textContent) => Object.assign(document.createElement('span'), { className, textContent });
+
+    let live = [], hits = 0, leaks = 0, left = 0, round = 0, visible = false, started = false;
+    // Start only once the card is on screen (it sits below the fold on phones).
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !started) { started = true; art.classList.add('game'); play(0); }
+    }, { threshold: .5 }).observe(art);
+    const setMeta = (text, leak) => { meta.textContent = text; meta.classList.toggle('is-leak', !!leak); };
+
+    function play(n) {
+      const [name, parts] = FILES[n % FILES.length];
+      title.textContent = name;
+      hits = leaks = 0;
+      prompt.replaceChildren();
+      const items = [];
+      for (const p of parts) {
+        if (typeof p === 'string') { prompt.append(p); continue; }
+        const [type, value] = p, ph = placeholder(type), slot = span('slot', '');
+        // ponytail: reserve the final width up front so later slots never move while targets are in flight
+        slot.style.width = Math.max(value.length, ph.length) + 1 + 'ch';
+        prompt.append(slot);
+        items.push({ type, value, ph, slot });
+      }
+      left = items.length;
+      setMeta('Shoot the PII before it lands');
+      prompt.style.opacity = 1;
+      items.forEach((it, k) => setTimeout(() => launch(it), 500 + k * 750));
+    }
+
+    function launch(it) {
+      // ponytail: path is fixed at launch; a resize mid-flight lands slightly off until the next file
+      const a = art.getBoundingClientRect(), s = it.slot.getBoundingClientRect();
+      const t = it.t = document.createElement('button');
+      t.type = 'button';
+      t.className = 'target pii';
+      t.textContent = it.value;
+      t.setAttribute('aria-label', `Redact ${it.value}`);
+      art.append(t);
+      const x0 = a.width - t.offsetWidth, y0 = a.height, x1 = s.left - a.left, y1 = s.top - a.top + 2;
+      it.end = `translate(${x1}px,${y1}px)`;
+      it.anim = t.animate([
+        { transform: `translate(${x0}px,${y0}px) scale(.5)`, opacity: 0 },
+        { transform: `translate(${(x0 + x1) / 2}px,${(y0 + y1) / 2 - 70}px) scale(1.1)`, opacity: 1, offset: .5 },
+        { transform: `${it.end} scale(1)`, opacity: 1 },
+      ], { duration: 2800, easing: 'cubic-bezier(.3,.1,.4,1)', fill: 'forwards' });
+      it.anim.onfinish = () => land(it, false);
+      t.addEventListener('pointerdown', () => hit(it));
+      t.addEventListener('click', () => hit(it)); // keyboard
+      live.push(it);
+    }
+
+    function hit(it) {
+      if (it.done) return;
+      it.done = true;
+      const from = getComputedStyle(it.t).transform;
+      it.anim.onfinish = null;
+      it.anim.cancel();
+      // Stamp it REDACTED where it was hit (centered on the old value), then snap the placeholder into its blank.
+      const t = it.t, w0 = t.offsetWidth;
+      t.className = 'target stamp';
+      t.textContent = 'REDACTED';
+      const at = `${from} translate(${(w0 - t.offsetWidth) / 2}px,-4px)`;
+      t.animate([
+        { transform: `${at} scale(.6)` },
+        { transform: `${at} scale(1.3) rotate(-8deg)`, offset: .45 },
+        { transform: `${at} scale(1.1) rotate(-5deg)` },
+      ], { duration: 280, easing: 'ease-out', fill: 'forwards' }).onfinish = () => setTimeout(() => {
+        t.getAnimations().forEach(a => a.cancel());
+        t.className = 'target chip';
+        t.textContent = it.ph;
+        t.animate([{ transform: `${at} scale(1.1) rotate(-5deg)` }, { transform: it.end }], { duration: 320, easing: 'cubic-bezier(.2,.7,.2,1)' })
+          .onfinish = () => land(it, true);
+      }, 160);
+    }
+
+    function land(it, ok) {
+      it.done = true;
+      it.t.remove();
+      live = live.filter(x => x !== it);
+      it.slot.replaceChildren(ok ? span('chip', it.ph) : span('pii leak', it.value));
+      ok ? hits++ : leaks++;
+      if (--left) return;
+      prompt.querySelectorAll('.slot').forEach(s => { s.style.width = 'auto'; });
+      setMeta(leaks ? `${leaks} leaked · ${hits} scrubbed` : `All ${hits} scrubbed`, leaks);
+      const next = () => visible && !document.hidden ? play(++round) : setTimeout(next, 500);
+      setTimeout(() => { prompt.style.opacity = 0; setTimeout(next, 300); }, 2400);
+    }
+
+    // The product button does what the player is doing by hand.
+    scrub.addEventListener('click', () => live.forEach(hit));
+    meta.setAttribute('aria-live', 'polite');
+  })();
+  </script>
+</Base>

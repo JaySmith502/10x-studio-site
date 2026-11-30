@@ -43,8 +43,8 @@ Primary brand (separate site): `10xvelocity.ai`. The two are deliberately
   CDN script back — it was removed for Lighthouse perf. Add new icons by
   pasting Lucide path data into `site/src/components/Icon.astro`.
 - **Sitemap:** auto-generated via `@astrojs/sitemap`
-- **Fonts:** Jost (display), Archivo (body), JetBrains Mono (technical),
-  all via Google Fonts with `display=swap`
+- **Fonts:** Funnel Display, Funnel Sans, Martian Mono, self-hosted in
+  `site/public/fonts/` (no third-party requests; see `tokens/fonts.css`)
 
 ---
 
@@ -118,8 +118,8 @@ components, do's and don'ts) and the strategy in **`PRODUCT.md`** (audience,
 personality, anti-references), both at the repo root. Read them before any
 visual work; the `/impeccable` skill loads them automatically. The old
 `/10x-design` skill describes the retired Bauhaus identity: don't use it for
-this site. (The PiiI pages under `site/public/piii/` keep their own Bauhaus
-look on purpose.)
+this site. The PiiI pages (`site/src/pages/piii/`) are Astro pages in the
+Drawing Set too; their shared styles are in `site/src/styles/piii.css`.
 
 Quick reference (tokens in `site/src/styles/tokens/`):
 

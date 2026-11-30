@@ -1,0 +1,97 @@
+/* PiiI product pages (/piii/ and /piii/desktop/). Drawing Set components only; shared chrome lives in site.css.
+   Global (not scoped) because the desktop hero game creates elements at runtime. */
+
+.piii-hero { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; padding-block: clamp(56px, 8vw, 110px) 0; }
+.piii-hero .copy { grid-column: 1 / span 6; padding-right: 32px; }
+.piii-hero .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 24px; }
+.piii-hero .lede { margin-top: 28px; }
+.piii-hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.piii-hero .hero__art { grid-column: 8 / span 5; position: relative; }
+.piii-hero .titleblock { grid-column: 1 / -1; margin-top: clamp(48px, 6vw, 80px); }
+.mk-btn[disabled] { color: var(--graphite-soft); border-color: var(--rule); background: transparent; cursor: not-allowed; }
+.mk-btn .soon { font-family: var(--font-mono); font-size: var(--type-label); border: var(--line-soft); padding: 1px 6px; }
+
+/* The redaction card: a sheet lifted off the page by its border, not a shadow */
+.box { background: var(--sheet); border: var(--line); }
+.box__bar, .box__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; }
+.box__bar { border-bottom: var(--line); }
+.box__foot { border-top: var(--line); flex-wrap: wrap; }
+.box__title { font-weight: 600; font-size: 14px; color: var(--graphite); }
+.box__body { padding: 18px 16px; }
+.box__label { margin: 0 0 10px; }
+.box__label + .box__aliases, .box__prompt + .box__label { margin-top: 18px; }
+.box__prompt { border: var(--line-soft); padding: 14px; font-size: 15px; line-height: 1.9; color: var(--graphite); }
+.box__aliases { display: flex; flex-wrap: wrap; gap: 8px; }
+.box__meta { font-family: var(--font-mono); font-size: var(--type-label); color: var(--graphite); border: var(--line); padding: 4px 8px; }
+.pii { white-space: nowrap; padding: 1px 3px; font-family: var(--font-mono); font-size: 13px; background: var(--bone-deep); border-bottom: 1px solid var(--graphite); }
+.chip { display: inline-flex; align-items: center; font-family: var(--font-mono); font-size: 12px; padding: 4px 8px; background: var(--graphite); color: var(--bone); white-space: nowrap; }
+.ph { font-family: var(--font-mono); font-size: 0.82em; color: var(--graphite); background: var(--bone-deep); padding: 1px 4px; white-space: nowrap; }
+
+/* Numbered steps, same grammar as the homepage notes */
+.steps { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 32px; counter-reset: n; }
+.steps li { counter-increment: n; border-top: var(--line); padding-top: 18px; }
+.steps li::before { content: counter(n, decimal-leading-zero); font-family: var(--font-mono); font-size: var(--type-label); color: var(--graphite-soft); }
+.steps h3 { font-weight: 600; font-size: 22px; letter-spacing: -0.02em; margin: 10px 0; }
+.steps p { font-size: 16px; line-height: 1.6; color: var(--graphite-soft); }
+
+.part .lede { margin-top: 20px; max-width: 56ch; }
+.part .spec, .cells, .shots, .compare-wrap { margin-top: 48px; }
+.part-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; }
+
+/* Ruled cells: detection types, file types, platforms */
+.cells { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: var(--line); border-left: var(--line); }
+.cells > * { padding: 16px 18px; border-right: var(--line); border-bottom: var(--line); font-weight: 600; font-size: 16px; color: var(--graphite); transition: background-color var(--dur); }
+.cells > *:hover { background: var(--bone-deep); }
+.cells .dim { display: block; font-weight: 400; margin-top: 4px; }
+.cells--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cells--6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.sub { margin: 40px 0 14px; display: block; }
+.sub + .cells { margin-top: 0; }
+
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
+.shot { margin: 0; }
+.shot img { width: 100%; height: 240px; object-fit: cover; object-position: top; border: var(--line); background: var(--bone-deep); }
+.shot figcaption { margin-top: 12px; font-size: 15px; color: var(--graphite-soft); }
+.shot figcaption b { color: var(--graphite); font-weight: 600; }
+
+/* Edition comparison keeps its columns on mobile; it scrolls instead of stacking */
+.compare-wrap { overflow-x: auto; }
+.compare { min-width: 640px; }
+.compare th[scope="row"] { font-family: var(--font-mono); font-weight: 400; font-size: var(--type-label); color: var(--graphite-soft); padding: 24px 20px 24px 0; border-bottom: var(--line-soft); vertical-align: top; text-align: left; width: 18%; }
+.compare thead th { font-family: var(--font-display); font-weight: 600; font-size: var(--type-title); letter-spacing: -0.02em; color: var(--graphite); }
+.compare thead th .dim { display: block; margin-top: 4px; letter-spacing: 0.02em; }
+.compare a { color: var(--graphite); font-weight: 600; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+.piii-note { margin-top: 32px; max-width: 70ch; }
+
+@media (max-width: 980px) {
+  .piii-hero .copy, .piii-hero .hero__art { grid-column: 1 / -1; padding: 0; }
+  .piii-hero .hero__art { margin-top: 48px; max-width: 520px; }
+  .steps { grid-template-columns: 1fr 1fr; row-gap: 32px; }
+  .cells, .cells--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cells--3, .shots { grid-template-columns: 1fr 1fr; }
+  .spec.compare thead { display: table-header-group; }
+  .spec.compare tr { display: table-row; padding: 0; border: 0; }
+  .spec.compare td, .spec.compare th { display: table-cell; }
+  .spec.compare td { padding: 24px 20px 24px 0; border-bottom: var(--line-soft); }
+}
+@media (max-width: 640px) {
+  .steps, .shots { grid-template-columns: 1fr; }
+  .cells, .cells--6, .cells--3 { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---- Desktop hero game. Inactive without JS or with reduced motion: the static card stays. ---- */
+.game { --reticle: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'><g fill='none'><g stroke='%23f4f1ea' stroke-width='4'><circle cx='18' cy='18' r='11'/><path d='M18 1v9M18 26v9M1 18h9M26 18h9'/></g><g stroke='%231f2328' stroke-width='2'><circle cx='18' cy='18' r='11'/><path d='M18 2v8M18 26v8M2 18h8M26 18h8'/></g></g><circle cx='18' cy='18' r='3.2' fill='%23d5e35a' stroke='%231f2328' stroke-width='1.2'/></svg>") 18 18, crosshair; cursor: var(--reticle); }
+.game .box__aliases-label, .game .box__aliases { display: none; }
+.game .box__prompt { transition: opacity 0.3s var(--ease-out); }
+.slot { display: inline-block; vertical-align: baseline; height: 1.5em; border-bottom: 1px dashed var(--graphite-soft); font-family: var(--font-mono); font-size: 13px; }
+.slot:not(:empty) { border-bottom-color: transparent; }
+.slot .chip { padding: 1px 6px; }
+.leak { color: var(--error); background: transparent; border-bottom-color: var(--error); outline: 1px solid var(--error); }
+.target { position: absolute; left: 0; top: 0; z-index: 5; border: 0; cursor: var(--reticle); will-change: transform; }
+.target.pii { color: var(--graphite); outline: 1px solid var(--graphite); }
+.target:hover, .target:focus-visible { outline: 2px solid var(--graphite); outline-offset: 3px; }
+.stamp { font-family: var(--font-display); font-weight: 800; font-size: 15px; letter-spacing: 0.08em; padding: 3px 10px; background: var(--highlighter); color: var(--graphite); border: var(--line); }
+.stamp::after { content: ''; position: absolute; inset: -4px; border: 2px solid var(--graphite); animation: burst 0.4s ease-out forwards; pointer-events: none; }
+@keyframes burst { to { inset: -26px; opacity: 0; } }
+.box__meta.is-leak { color: var(--error); border-color: var(--error); }
