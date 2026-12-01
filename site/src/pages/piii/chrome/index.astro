@@ -1,0 +1,146 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import PiiiName from '../../../components/PiiiName.astro';
+import '../../../styles/piii.css';
+
+const GITHUB = 'https://github.com/JaySmith502/PiiI#install';
+const shots = [
+  ['chatgpt_redact_message', 'ChatGPT', 'Review and redact before sending', 'ChatGPT redaction popup showing detected PII with alias suggestions'],
+  ['claude_docx', 'Claude', 'PII found in an uploaded .docx', 'Claude file upload dialog warning about PII in a .docx file'],
+  ['copilot_paste', 'Copilot', 'Redacted prompt with aliases', 'Copilot chat with redacted prompt using alias placeholders'],
+  ['gemini_paste_overlays', 'Gemini', 'In-page highlight overlays', 'Gemini interface with highlights over detected PII'],
+  ['perplexity_overlay', 'Perplexity', 'PII detected in a query', 'Perplexity search with PII highlighted in the query box'],
+  ['deepseek_docx', 'DeepSeek', 'File scan before upload', 'DeepSeek file upload warning showing PII types found'],
+];
+---
+<Base
+  title="PiiI for Chrome: mask your data before it reaches the AI"
+  description="PiiI is an open-source Chrome extension that masks PII in your prompts before they reach AI chatbots. 100% local, no telemetry. A 10x Studio project."
+>
+  <div class="grid-bg">
+    <section class="mk-wrap piii-hero" id="top">
+      <div class="copy">
+        <div class="meta"><span class="tag">PiiI for Chrome</span><span class="dim">Free · Open source · MIT</span></div>
+        <h1 class="mk-h1">Mask it.<br />Then <mark>ship it.</mark></h1>
+        <p class="lede">PiiI strips the personal data out of your prompt <em>before</em> it ever reaches the model. Regex plus a local NER model run entirely in your browser. No server. No API. No telemetry.</p>
+        <div class="ctas">
+          <a class="mk-btn mk-btn--primary mk-btn--lg" href={GITHUB}>Manual install from GitHub <Icon name="arrow-right" size={18} /></a>
+          <a class="mk-btn mk-btn--lg" href="/piii/">PiiI Desktop</a>
+        </div>
+      </div>
+
+      <div class="hero__art">
+        <div class="box">
+          <div class="box__bar"><span class="box__title"><PiiiName />: review before send</span></div>
+          <div class="box__body">
+            <p class="box__label dim">Outgoing prompt</p>
+            <div class="box__prompt">Hi, I'm <span class="pii">John Smalley</span>. Please update my contact info: email is <span class="pii">john@acme.com</span> and phone is <span class="pii">555-123-4567</span>.</div>
+            <p class="box__label dim">Aliases applied</p>
+            <div class="box__aliases"><span class="chip">NAME_1</span><span class="chip">EMAIL_1</span><span class="chip">PHONE_1</span></div>
+          </div>
+          <div class="box__foot">
+            <span class="box__meta">100% local</span>
+            <button class="mk-btn mk-btn--primary mk-btn--sm" type="button">Redact and send <Icon name="arrow-right" size={14} /></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="titleblock">
+        <div>Inference<b>100% local, in your browser</b></div>
+        <div>Data sent<b>0</b></div>
+        <div>PII categories<b>10</b></div>
+        <div>Licence<b>MIT, open source</b></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="mk-wrap">
+    <section class="part" id="how">
+      <span class="part-no">01</span>
+      <div class="part-body">
+        <h2 class="mk-h2">Four steps. One local pass.</h2>
+        <p class="lede">Review prompt redactions in your browser. PiiI also warns about sensitive data in supported attachments.</p>
+        <ol class="steps">
+          <li><h3>Intercept</h3><p>When you hit send, PiiI catches the message before it leaves the page.</p></li>
+          <li><h3>Detect</h3><p>Regex catches structured data; a local ONNX NER model finds names and addresses.</p></li>
+          <li><h3>Review</h3><p>See what was found, check confidence scores, and approve the alias swaps.</p></li>
+          <li><h3>Send redacted</h3><p>The clean prompt goes to the AI. Your originals stay in a local map. If anything can't be safely masked, PiiI warns you before it sends. No silent misses.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="part" id="privacy">
+      <span class="part-no">02</span>
+      <div class="part-body">
+        <h2 class="mk-h2">Your data never leaves the tab.</h2>
+        <p class="lede">No accounts, no cloud calls, no opaque pipeline. If you can't see where your data goes, you don't have privacy. You have a promise. PiiI gives you the former.</p>
+        <table class="spec">
+          <thead><tr><th scope="col">Guarantee</th><th scope="col">How</th></tr></thead>
+          <tbody>
+            <tr><td>Local-only inference</td><td>Regex and the NER model run in your browser via onnxruntime-web (WASM). No request is made during detection.</td></tr>
+            <tr><td>One-time model download</td><td>The NER weights download once from the Hugging Face CDN. After that, everything works offline.</td></tr>
+            <tr><td>Local storage only</td><td>The alias map, what NAME_1 really means, lives in chrome.storage.local. Nothing is sent anywhere.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="part">
+      <span class="part-no">03</span>
+      <div class="part-body">
+        <div class="part-head">
+          <h2 class="mk-h2">Ten kinds of PII. One pass.</h2>
+          <span class="dim">Regex + local NER</span>
+        </div>
+        <div class="cells">
+          {['Email', 'Phone', 'Address', 'API key', 'Date', 'Account ID', 'URL', 'Name', 'SSN', 'Credit card'].map((t) => <span>{t}</span>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id="platforms">
+      <span class="part-no">04</span>
+      <div class="part-body">
+        <h2 class="mk-h2">Works where you already prompt.</h2>
+        <div class="cells cells--3">
+          {['ChatGPT', 'Claude', 'Gemini', 'Copilot', 'Perplexity', 'DeepSeek'].map((p) => <span>{p}<span class="dim">Supported</span></span>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="part">
+      <span class="part-no">05</span>
+      <div class="part-body">
+        <h2 class="mk-h2"><PiiiName />, on the job.</h2>
+        <div class="shots">
+          {shots.map(([file, name, cap, alt]) => (
+            <figure class="shot">
+              <img src={`/assets/${file}.png`} alt={alt} loading="lazy" />
+              <figcaption><b>{name}:</b> {cap}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="part">
+      <span class="part-no">06</span>
+      <div class="part-body">
+        <div class="part-head">
+          <h2 class="mk-h2">Redacting files, not prompts?</h2>
+          <a class="mk-btn" href="/piii/">See <PiiiName /> Desktop <Icon name="arrow-right" size={16} /></a>
+        </div>
+        <p class="lede">PiiI Desktop is our paid edition for teams. It scrubs Excel, Word, PDF and CSV files in batches on your own machine, and an encrypted local vault restores matching placeholders in supported output.</p>
+        <p class="piii-note dim">Not affiliated with OpenAI, Anthropic, Google, Microsoft, Perplexity, or DeepSeek. <a href="/piii/privacy-policy/">Extension privacy policy</a>.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="cta-band">
+    <div class="cta-band-inner">
+      <h2>Build it. Load it. <span class="accent">Trust nothing else.</span></h2>
+      <a class="mk-btn mk-btn--yellow mk-btn--lg" href={GITHUB}>Get <PiiiName /> on GitHub <Icon name="arrow-right" size={18} /></a>
+    </div>
+  </section>
+</Base>

@@ -1,6 +1,3 @@
-/* PiiI product pages (/piii/ and /piii/desktop/). Drawing Set components only; shared chrome lives in site.css.
-   Global (not scoped) because the desktop hero game creates elements at runtime. */
-
 .piii-hero { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; padding-block: clamp(56px, 8vw, 110px) 0; }
 .piii-hero .copy { grid-column: 1 / span 6; padding-right: 32px; }
 .piii-hero .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 24px; }
@@ -79,19 +76,3 @@
   .steps, .shots { grid-template-columns: 1fr; }
   .cells, .cells--6, .cells--3 { grid-template-columns: 1fr 1fr; }
 }
-
-/* ---- Desktop hero game. Inactive without JS or with reduced motion: the static card stays. ---- */
-.game { --reticle: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'><g fill='none'><g stroke='%23f4f1ea' stroke-width='4'><circle cx='18' cy='18' r='11'/><path d='M18 1v9M18 26v9M1 18h9M26 18h9'/></g><g stroke='%231f2328' stroke-width='2'><circle cx='18' cy='18' r='11'/><path d='M18 2v8M18 26v8M2 18h8M26 18h8'/></g></g><circle cx='18' cy='18' r='3.2' fill='%23d5e35a' stroke='%231f2328' stroke-width='1.2'/></svg>") 18 18, crosshair; cursor: var(--reticle); }
-.game .box__aliases-label, .game .box__aliases { display: none; }
-.game .box__prompt { transition: opacity 0.3s var(--ease-out); }
-.slot { display: inline-block; vertical-align: baseline; height: 1.5em; border-bottom: 1px dashed var(--graphite-soft); font-family: var(--font-mono); font-size: 13px; }
-.slot:not(:empty) { border-bottom-color: transparent; }
-.slot .chip { padding: 1px 6px; }
-.leak { color: var(--error); background: transparent; border-bottom-color: var(--error); outline: 1px solid var(--error); }
-.target { position: absolute; left: 0; top: 0; z-index: 5; border: 0; cursor: var(--reticle); will-change: transform; }
-.target.pii { color: var(--graphite); outline: 1px solid var(--graphite); }
-.target:hover, .target:focus-visible { outline: 2px solid var(--graphite); outline-offset: 3px; }
-.stamp { font-family: var(--font-display); font-weight: 800; font-size: 15px; letter-spacing: 0.08em; padding: 3px 10px; background: var(--highlighter); color: var(--graphite); border: var(--line); }
-.stamp::after { content: ''; position: absolute; inset: -4px; border: 2px solid var(--graphite); animation: burst 0.4s ease-out forwards; pointer-events: none; }
-@keyframes burst { to { inset: -26px; opacity: 0; } }
-.box__meta.is-leak { color: var(--error); border-color: var(--error); }
