@@ -14,7 +14,7 @@ import '../../styles/piii.css';
         <h1 class="mk-h1">Redact sensitive files <mark>on your computer.</mark></h1>
         <p class="lede">Review and redact sensitive data locally before sharing a copy with the AI you choose. An encrypted local vault can restore matching placeholders in supported output.</p>
         <div class="ctas">
-          <a class="mk-btn mk-btn--primary mk-btn--lg" href="/piii/pricing/">See Desktop pricing <Icon name="arrow-right" size={18} /></a>
+          <a class="mk-btn mk-btn--primary mk-btn--lg" href="#pricing">See Desktop pricing <Icon name="arrow-right" size={18} /></a>
           <a class="mk-btn mk-btn--lg" href="/piii/chrome/">PiiI for Chrome</a>
         </div>
       </div>
@@ -44,8 +44,37 @@ import '../../styles/piii.css';
   </div>
 
   <div class="mk-wrap">
-    <section class="part" id="how">
+    <section class="part" id="pricing">
       <span class="part-no">01</span>
+      <div class="part-body">
+        <h2 class="mk-h2">PiiI Desktop pricing.</h2>
+        <p class="lede">Free for individual use. Team pricing varies by deployment and setup.</p>
+        <div class="plans">
+          <article class="plan">
+            <h3>Individual</h3>
+            <p class="price">Free</p>
+            <p>Redact files on your computer. PiiI stores the values behind your placeholders in an encrypted SQLite vault on that computer. Only the original user can restore matching placeholders in supported files using that local vault. Sharing a redacted file does not share the vault.</p>
+            <a class="mk-btn" href="/piii/#how">See how Desktop works <Icon name="arrow-right" size={16} /></a>
+          </article>
+          <article class="plan">
+            <h3>Teams</h3>
+            <p class="price">Custom pricing</p>
+            <p>A Teams deployment adds governance, activity logging, and a shared SQLite vault. Team members with access can restore matching placeholders from that shared vault.</p>
+            <a class="mk-btn mk-btn--primary" href="/contact/">Contact us about Teams <Icon name="arrow-right" size={16} /></a>
+            <p class="guidance">Tell us your team size and where you want to run PiiI. Choose ‘Not sure yet’ if you don’t have a budget. Leave out client files and sensitive details.</p>
+          </article>
+        </div>
+        <h3 class="deployment-heading">Where Teams runs.</h3>
+        <ul class="deployments">
+          <li>On your network (on-premises)</li>
+          <li>In your cloud (bring your own cloud, or BYOC)</li>
+          <li>Hosted by 10x Studio</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="part" id="how">
+      <span class="part-no">02</span>
       <div class="part-body">
         <h2 class="mk-h2">Redact, use the AI, rehydrate.</h2>
         <p class="lede">For Individual use, review and redact on your computer, share a reviewed copy with the AI you choose, and restore matching placeholders locally in supported output.</p>
@@ -60,7 +89,7 @@ import '../../styles/piii.css';
     </section>
 
     <section class="part" id="vault">
-      <span class="part-no">02</span>
+      <span class="part-no">03</span>
       <div class="part-body">
         <h2 class="mk-h2">Restore from a local vault.</h2>
         <p class="lede">For Individual use, the encrypted vault on your computer maps consistent placeholders to their original values. Optional desktop telemetry is off by default.</p>
@@ -76,7 +105,7 @@ import '../../styles/piii.css';
     </section>
 
     <section class="part">
-      <span class="part-no">03</span>
+      <span class="part-no">04</span>
       <div class="part-body">
         <div class="part-head">
           <h2 class="mk-h2">Six file types. Nine kinds of PII.</h2>
@@ -94,7 +123,7 @@ import '../../styles/piii.css';
     </section>
 
     <section class="part" id="compare">
-      <span class="part-no">04</span>
+      <span class="part-no">05</span>
       <div class="part-body">
         <h2 class="mk-h2">Two editions. Different jobs.</h2>
         <p class="lede">The free Chrome extension protects what you type into an AI chat. PiiI Desktop protects files you work with, and gets the real values back.</p>
@@ -105,7 +134,7 @@ import '../../styles/piii.css';
               <tr><th scope="row">Input</th><td>Excel, Word, PDF, CSV, plain text and Markdown files</td><td>Chat prompts; warnings on supported attachments</td></tr>
               <tr><th scope="row">Runs</th><td>Individual: on your computer, macOS or Windows</td><td>In your browser on supported AI chats</td></tr>
               <tr><th scope="row">Restore</th><td>Individual: matching placeholders in supported output using the local vault</td><td>Prompt aliases in the browser; not document restoration</td></tr>
-              <tr><th scope="row">Learn more</th><td><a href="/piii/pricing/">See Desktop pricing</a></td><td><a href="/piii/chrome/">PiiI for Chrome</a></td></tr>
+              <tr><th scope="row">Learn more</th><td><a href="#pricing">See Desktop pricing</a></td><td><a href="/piii/chrome/">PiiI for Chrome</a></td></tr>
             </tbody>
           </table>
         </div>
@@ -114,7 +143,6 @@ import '../../styles/piii.css';
     </section>
   </div>
 
-  <p class="mk-wrap piii-note dim">Tell us your team size and where you want to run PiiI. Choose ‘Not sure yet’ if you don’t have a budget. Leave out client files and sensitive details.</p>
   <section class="cta-band">
     <div class="cta-band-inner">
       <h2>Set up PiiI for <span class="accent">your team.</span></h2>
@@ -124,3 +152,23 @@ import '../../styles/piii.css';
 
 
 </Base>
+
+<style>
+  .plans { display: grid; grid-template-columns: 1fr 1fr; margin-top: 40px; border-top: 1px solid var(--graphite); border-bottom: 1px solid var(--graphite); }
+  .plan { padding: 28px 32px 32px 0; }
+  .plan + .plan { border-left: var(--line); padding-left: 32px; padding-right: 0; }
+  .plan h3 { font-family: var(--font-display); font-size: var(--type-title); font-weight: 600; }
+  .price { font-family: var(--font-display); font-size: 30px; font-weight: 800; margin: 12px 0 20px; }
+  .plan p:not(.price) { color: var(--graphite-soft); line-height: 1.6; max-width: 60ch; }
+  .plan .mk-btn { margin-top: 24px; }
+  .plan .guidance { font-size: 15px; margin-top: 20px; }
+  #pricing { scroll-margin-top: 90px; }
+  .deployment-heading { font-family: var(--font-display); font-size: var(--type-title); font-weight: 600; margin-top: 40px; }
+  .deployments { list-style: none; padding: 0; margin: 40px 0 0; border-top: 1px solid var(--graphite); }
+  .deployments li { padding: 20px 0; border-bottom: var(--line); font-family: var(--font-display); font-size: var(--type-title); font-weight: 600; }
+  @media (max-width: 700px) {
+    .plans { grid-template-columns: 1fr; }
+    .plan { padding: 28px 0; }
+    .plan + .plan { border-left: 0; border-top: var(--line); padding: 28px 0; }
+  }
+</style>
