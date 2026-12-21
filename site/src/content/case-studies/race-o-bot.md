@@ -1,65 +1,77 @@
 ---
-title: "Race-o-Bot: grading prompts against the past"
-description: "An autonomous prompt-optimization loop for horse-racing predictions: retrodiction-graded, ROI-scored, and shipped to a broadcaster's hand on Derby morning."
-client: "Race-o-Bot (R.O.B.)"
-industry: "Sports analytics / applied AI"
-pubDate: 2026-06-07
+title: "Race-o-Bot: an AI handicapper for Derby week"
+description: "A retrodiction-tuned AI handicapper that ran live on the big screen at the Louisville Thoroughbred Society for four days of Derby week, built so first-time bettors had a pick they could trust."
+client: "Louisville Thoroughbred Society"
+clientUrl: "https://ltsociety.com"
+industry: "Hospitality / private club"
+pubDate: 2026-12-21
 role: "Founder & engineer"
 variant: "B"
 color: "blue"
-duration: "8 weeks to Derby/Oaks weekend"
-tags: [applied-ai, prompt-engineering, retrodiction, supabase, anthropic]
+duration: "Derby week 2026, four race days"
+tags: [applied-ai, prompt-engineering, retrodiction, horse-racing, louisville]
+heroQuote: "Horses don't read the training data."
+heroQuoteAttribution: "Jay Smith"
 metrics:
   - value: "+10.9%"
     label: "trifecta-box ROI across 43 graded races"
-  - value: "8 wks"
-    label: "first commit to live on Derby weekend"
-  - value: "0"
-    label: "pip dependencies in the optimization loop"
-stack: [Python, Anthropic Claude, Supabase, TheRacingAPI, ElevenLabs]
+  - value: "10 yrs"
+    label: "of race history, about 30,000 results"
+  - value: "4"
+    label: "race days live: dry run, Thurby, Oaks, Derby"
+stack: [Python, Anthropic Claude, Supabase, TheRacingAPI, ElevenLabs, Lovable]
 heroImage: "/case-studies/race-o-bot.png"
-draft: true
+draft: false
 ---
 
 ## The brief
 
-A veteran racing broadcaster, Don, needed something more honest than vibes to put on the air on Derby morning. The going alternative was the same thing every horseplayer does: scroll past picks, second-guess them, and trust whichever analyst hedged last. He wanted a single bot whose picks could be defended out loud: picks with reasoning, picks with a track record, picks that wouldn't change between the morning print and the post-time call.
+Derby week fills a private club with people who love the event and have no idea how to bet it.
 
-The honest version of the brief is harsher: most "AI handicapping" is one prompt deep. Someone types "predict the Kentucky Derby" into a chatbot, screenshots the answer, and treats whatever comes back as analysis. Nobody scores it. Nobody iterates. Nobody knows whether the prompt got worse last week.
+Don, co-founder of Digital Impact Marketers, and Erica Outlaw, CEO of the [Louisville Thoroughbred Society](https://ltsociety.com), saw the problem from the floor. Guests wanted in on the action. Plenty of them didn't know which horse to pick, and asking the regulars felt like admitting it. So they hesitated at the window, or skipped it.
+
+Their idea: give the room an experience to rally around. An AI handicapper on the big screen, posting a pick for every race on the card, going head to head with the published experts and a live human handicapper. A nervous first-timer could look up, see three opinions side by side, and place a bet without asking anyone.
+
+We built it. It ran for four days: a Wednesday dry run, then Thurby, Oaks Day and the Kentucky Derby.
 
 ## The thesis
 
-> Prompts get measurably better when you grade them against past races, not when you reason about them.
+> Horses don't read the training data.
 
-Most prompt work is taste. You read the prompt, you read the output, you tweak the prompt, you read the output again. There is no scoreboard, so there is no improvement, only the *feeling* of improvement. Race-o-Bot replaces taste with retrodiction: every candidate prompt is run against historical races whose finish order is already known, scored against real exotic payoffs, and kept or reverted by a single primary metric. Mutation is also LLM-driven, but the mutator never sees the truth; it only sees the score. That is the entire trick.
-
-A less rigorous shop would have shipped one prompt, called it "AI handicapping," and let attention bias do the rest. That works for marketing. It does not work on Derby morning when a broadcaster has to defend a pick on air.
+Any model that predicts living things borrows its confidence from somewhere. Ours borrowed it from the betting public. Where AI earns its place at a racetrack is with the person holding the ticket: it makes a hard decision feel approachable.
 
 ## How we built it
 
-**Two surfaces, one bot.** `retrodiction-harness/` is the lab: it normalizes North American race data into labeled records, runs a candidate prompt against a sampled batch of past races, and scores seven metrics: top-1 accuracy, top-3 (all and any), exacta, trifecta, simulated trifecta ROI, win ROI, field-adjusted accuracy, and Spearman rank correlation. `ai-derby/` is the race-day stack: TheRacingAPI feeds a racecard, the winning prompt template generates the day's picks, Supabase stores them, a Lovable dashboard shows them, and an ElevenLabs voice agent reads them.
+**The problem: one prompt is a guess.** Type "pick the Derby" into a chatbot and you get an answer with no track record. Nobody can say whether it's any good, or whether yesterday's version was better. We needed a pick the club could stand behind.
 
-**Stack at the surface.** Python 3.10+, Anthropic Claude as the only model, Supabase for persistence, TheRacingAPI for live cards, ElevenLabs for the voice agent, Lovable for the operator dashboard. The optimization loop has **one** declared pip dependency (`supabase`), and that one is only for race-day persistence. The retrodiction engine itself is stdlib only. Anthropic is called via raw `urllib`. Template rendering is `{{ var }}` substring replacement, not Jinja2. None of this is heroic; it's a deliberate refusal to drag in infrastructure before the problem demands it.
+So we built a lab before we built the screen. The retrodiction harness runs a candidate prompt against past races where the finish is already known, scores the result, keeps the change if the score improves and reverts it if not. Then it asks the model to propose one new change and runs again. The model proposing changes only ever sees the score, never the answers. We borrowed the shape of the loop from Karpathy's autoresearch pattern and pointed it at prompts instead of model weights.
 
-**Where the work was.** Not the model. The model is a commodity. The hard part was the scoring function: `scripts/scoring.py` had to use *actual* exotic payoff amounts from the results data so the trifecta ROI was a real number, not a proxy. Once ROI was a real number, the autonomous loop (`iterate.py`) could keep, revert, and mutate prompts under a single primary metric (`trifecta_roi_pct`) with `top3_all_accuracy` as a tiebreaker. Each iteration samples a fresh random batch of races so the prompt can't overfit to a memorized field.
+**The problem: accuracy is the wrong scoreboard.** Picking the favorite to finish top three is easy and pays almost nothing. We scored every prompt on trifecta ROI: what a real bet on its top three would have returned, using the actual payouts from each race. Top-three accuracy only breaks ties.
 
-**What the integrations had to survive.** TheRacingAPI is the racecard source of truth; scratches change the field after picks are generated, so the race-week runbook treats re-running `predictions.py` as destructive (it overwrites the picks JSON, no idempotency guard, a documented sharp edge, not a bug). Supabase carries the full chain (`events → races → picks (top_3, confidence, reasoning, narrative_pre, narrative_post) → results`) through `scripts/db.py`, which is the single writer with partial-update upserts so an operator paste-tool can drop in a finish order without clobbering a narrative. ElevenLabs reads the narrative the bot wrote; the dashboard surfaces what the bot reasoned. Every piece of the operator chain points back to one model call, traceable.
+**The counting rules.** Ten years of race history, about 30,000 results. Each round of tuning drew a fresh random batch of 200 races, so the prompt couldn't memorize a field. Races with fewer than four horses were left out. Separate test sets were held back the whole time and used only to check the result, never to tune it.
+
+**The problem: race day doesn't wait.** On the day, TheRacingAPI supplied the card, the winning prompt generated picks with a confidence score and reasoning, and Supabase stored every pick against its race. The screen showed the picks without the reasoning, so the room got a clean scoreboard. The reasoning was saved for the post-race breakdown. An ElevenLabs voice agent read the bot's own race narratives. Odds came from the morning line, because refreshing live odds through the day added more moving parts than it was worth. Scratches were adjusted by hand.
+
+**Stack at the surface.** Python with no outside dependencies in the tuning loop, Anthropic Claude as the only model, Supabase for storage, TheRacingAPI for race cards, ElevenLabs for the voice, and a Lovable dashboard for the operator.
 
 ## What it shipped
 
-- Generates top-3 picks with confidence and reasoning for every race in a card, persisted to Supabase and printable as a PDF the broadcaster carries on the rail.
-- Runs an autonomous prompt-optimization loop that mutates the template each iteration, keeps only mutations that beat the running best by trifecta ROI, and logs every attempt to a TSV for inspection.
-- Scores any candidate prompt against a labeled corpus of past North American races using real exotic payoffs, not proxies.
-- Bridges the offline harness and the race-day stack with one adapter so the prompt that wins in the lab is the prompt that runs on Derby morning.
-- Drives an ElevenLabs voice agent off the bot's own narrative, so what the broadcaster hears matches what the dashboard shows.
-- Ships paste-to-LLM operator tools for entering finish orders and pro picks from raw text, built for an operator standing next to a TV, not a developer at a desk.
+- Posted a top-three pick with a confidence score for every race on four full race days.
+- Put the AI's picks next to the published experts and a live human handicapper on the big screen in the club.
+- Read the bot's race narratives aloud through a voice agent.
+- Stored every pick, its reasoning and the result for the post-race breakdown.
+- Left behind a tuning lab that can grade any new prompt against ten years of real payouts on demand.
 
 ## What it changed
 
-Across 43 graded races on the trifecta-box wager, the optimized prompt cleared **+10.9% ROI**, measured against actual exotic payoffs from the same races, not simulated odds. That number lives in `analysis/out/ONE_PAGER.md` alongside the loser cases (exacta-box, for instance, did not clear). The point is not that 10.9% is a fortune; the point is that it is *a real number*, computable on demand, that moves up or down when you change the prompt and re-run the harness. Before retrodiction, that number did not exist. After retrodiction, it is the only number that decides whether a prompt change ships.
+The bot held its own against the experts. It hit some races nobody in the room expected, and a few guests who took its picks cashed significant tickets. Across 43 graded races, the tuned prompt returned **+10.9%** on the trifecta-box bet, measured against real payouts. Not every bet type cleared: the exacta box did not.
 
-On Derby weekend the broadcaster had a printed PDF of bot picks for both Oaks and Derby: picks he could defend on air because each one came with the same reasoning the dashboard displayed and the voice agent read. The PDF is archived as the authoritative artifact for what was distributed.
+The bigger change happened in the room. Guests who would have stood back had something to bet on and something to cheer for. That was the brief.
 
 ## What we'd still tell you
 
-The thesis is "retrodiction beats vibes." It is not "Race-o-Bot beats the track." The bot's ROI edge is small, measured on a sample of 43 graded races, and varies meaningfully by wager type, a fact the one-pager shows honestly. The product is also pivoting: the next milestone optimizes for *helping casual fans win more often*, not for maximum payout, because frequency-of-wins is what makes a race-day fan come back next week. A v2 would tighten the operator surface (fewer destructive re-runs, idempotent picks generation), expand the labeled corpus beyond NA thoroughbreds, and put the autonomous loop on a schedule instead of behind a manual command. None of that changes the thesis.
+The post-race analysis surprised us. Despite ten years of training data and instructions to reason from it, the agent kept deferring to the published morning-line odds. It had quietly adopted the market's favorite as its own starting point. That makes sense once you see it: the odds already price in everything the public knows, and the model found them the strongest signal in the prompt. It also means much of the edge belonged to the crowd.
+
+So here is the advice we'd give anyone tempted to build the same thing. AI predicts well when the inputs and outputs are hard and deterministic. Once horses or humans are involved, drop the idea of an AI brain that calls outcomes. Use it to make the experience better and the decision easier, and grade it honestly against the past so you know exactly what you have.
+
+The sample is small. The edge varies by bet type. The odds did a share of the work. We'd still build it again, for the room.
