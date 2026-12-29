@@ -13,7 +13,7 @@ heroQuote: "A viral Mac AI tool doesn't need a rewrite team to reach Windows. On
 heroQuoteAttribution: "Jay Smith, founder & engineer"
 metrics:
   - value: "7,751 → 1,300"
-    label: "Swift → Python lines, the entire port as archived"
+    label: "Swift → Python lines when the port was archived"
   - value: "0"
     label: "API keys in the shipped binary"
   - value: "MIT"
@@ -67,7 +67,7 @@ That's what ClickyWin is. The Mac source (7,751 lines of Swift) sits in the repo
 
 ## What it changed
 
-The felt change is small and specific: a Windows developer watching the Mac Clicky demo on YouTube and not being able to run it, versus the same developer holding Ctrl+Alt in DaVinci Resolve and getting walked through their first LUT in real time, on the OS they actually own. That was the gap ClickyWin set out to close. It was archived before the full loop was wired, so what it proved is narrower: the tray, the strict push-to-talk hotkey, and the live audio path all work on Windows in about 1,300 lines of Python.
+The change we were after was small and specific: a Windows developer watching the Mac Clicky demo on YouTube and not being able to run it, versus the same developer one day holding Ctrl+Alt in DaVinci Resolve and getting walked through their first LUT in real time, on the OS they actually own. That was the gap ClickyWin set out to close. It was archived before the full loop was wired, so what it proved is narrower: the tray, the strict push-to-talk hotkey, and the live audio path all work on Windows in about 1,300 lines of Python.
 
 ## What we'd still tell you
 
