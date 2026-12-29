@@ -1,0 +1,163 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title="Privacy Policy - 10x Studio"
+  description="What 10x Studio collects through this site and through PiiI, CiteSight and ClickyWin, where it goes, and how to have it deleted."
+>
+  <header class="article-hero">
+    <div class="mk-wrap article-hero-inner">
+      <div class="article-meta">
+        <span class="kind-badge">Legal</span>
+        <span>Site and apps</span>
+      </div>
+      <h1 class="mk-h1 article-title">Privacy <mark class="accent">Policy</mark></h1>
+      <p class="article-lede">Effective 29 December 2026</p>
+    </div>
+  </header>
+
+  <div class="mk-wrap pp-body-wrap">
+    <div class="article-body pp-body">
+
+      <p>This policy covers 10xstudio.dev, our project inquiries, and the apps we publish and link to from this site. The short version: we collect what you send us through the contact form, we use it to reply, and we do not sell it. Our apps are built to keep your data on your own machine, and the exceptions are listed below by app.</p>
+
+      <h2>Who we are</h2>
+      <p>10x Studio is a software studio operated by Root of Pi LLC, based in Louisville, Kentucky, United States. "We" and "us" mean Root of Pi LLC. For the personal data described in this policy as collected by us, we decide how and why it is used. Contact us at <a href="mailto:privacy@10xstudio.dev">privacy@10xstudio.dev</a>.</p>
+
+      <h2>Which policy applies</h2>
+      <table>
+        <thead>
+          <tr><th>Product</th><th>Type</th><th>Does your content reach us?</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>10xstudio.dev</td><td>Website</td><td>Yes, what you submit in the contact form</td></tr>
+          <tr><td><a href="#piii-chrome">PiiI for Chrome</a></td><td>Free, open source</td><td>No</td></tr>
+          <tr><td><a href="#piii-desktop">PiiI Desktop, Individual</a></td><td>Free, proprietary</td><td>No</td></tr>
+          <tr><td><a href="#piii-desktop">PiiI Desktop, Teams</a></td><td>Commercial</td><td>Only if you choose hosting by 10x Studio</td></tr>
+          <tr><td><a href="#citesight">CiteSight</a></td><td>Free, open source, self-hosted</td><td>No, when you run your own copy</td></tr>
+          <tr><td><a href="#clickywin">ClickyWin</a></td><td>Open source, in development</td><td>No, when you run your own copy</td></tr>
+        </tbody>
+      </table>
+      <p>If a signed agreement between you and us covers the same data, that agreement controls where the two conflict.</p>
+
+      <h2>What this website collects</h2>
+      <h3>Contact form and email</h3>
+      <p>The form asks for your name, work email, company, project description, timeline, budget range, and the systems you need to integrate with. The site converts your submission into an email to us. It does not save it in a website database. If you email us directly, we receive your message and address.</p>
+      <p>Please do not send passwords, client files, health records, government ID numbers, or other sensitive data through the form.</p>
+
+      <h3>Server and security data</h3>
+      <p>Cloudflare hosts this site. Like any web host, it processes your IP address, browser type, requested pages, and request times to deliver the site and block abuse. We can see operational logs and errors from the service that handles the form. We may also use Cloudflare Turnstile on the form to tell people from bots. When it is active, Cloudflare processes your IP address and browser signals.</p>
+
+      <h3>Cookies and similar storage</h3>
+      <p>The site sets one cookie of its own, <code>cc_cookie</code>, which remembers your cookie choices for about six months. Cloudflare may set strictly necessary security cookies. We run no analytics, advertising, or cross-site tracking cookies today. If we add analytics, it will stay off until you opt in. Change your choice at any time with <a href="#" data-cc="show-preferencesModal">Cookie settings</a>.</p>
+
+      <h3>Content from other hosts</h3>
+      <p>The confirmation page after the contact form loads a globe graphic from the jsDelivr content delivery network, which receives your IP address and browser details. It does not receive your form submission. Links to GitHub and other sites take you to services with their own policies.</p>
+
+      <h2>How we use it, and our legal basis</h2>
+      <table>
+        <thead>
+          <tr><th>Purpose</th><th>Legal basis, where the law requires one</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Reply to you, scope work, and prepare a quote</td><td>Steps taken at your request before a contract, and our legitimate interest in answering inquiries</td></tr>
+          <tr><td>Deliver and support contracted work</td><td>Performance of a contract</td></tr>
+          <tr><td>Keep the site secure and working</td><td>Legitimate interest in security and reliability</td></tr>
+          <tr><td>Optional analytics, if we add it</td><td>Your consent</td></tr>
+          <tr><td>Keep tax and business records, and handle legal claims</td><td>Legal obligation, and legitimate interest</td></tr>
+        </tbody>
+      </table>
+      <p>We do not use your inquiry for automated decisions that have legal or similarly significant effects on you.</p>
+
+      <h2>Who receives it</h2>
+      <ul>
+        <li><strong>Cloudflare</strong> hosts the site, handles the form, and routes our email.</li>
+        <li><strong>Google</strong> provides the mailbox that receives form submissions.</li>
+        <li><strong>Professional advisers and authorities</strong>, when needed for legal, tax, or security reasons or when the law requires it.</li>
+        <li><strong>A successor business</strong>, if the studio or a product is sold or merged. This policy continues to apply to the data transferred until you are told otherwise.</li>
+      </ul>
+      <p>We do not sell personal information. We do not share it for cross-context behavioral advertising.</p>
+
+      <h2 id="piii-chrome">PiiI for Chrome</h2>
+      <p><a href="/piii/chrome/">PiiI for Chrome</a> scans prompts and supported attachments inside your browser. It has no account, no telemetry, and no server of ours behind it. Its alias map, allow-list, and audit log stay in your browser's local storage. On first use it downloads its detection model from Hugging Face, which receives ordinary connection data such as your IP address, but none of your prompts or files.</p>
+      <p>What you choose to send to an AI chat service goes to that service under its own policy. The <a href="/piii/privacy-policy/">PiiI extension privacy policy</a> has the full detail, including permissions, and controls for the extension.</p>
+
+      <h2 id="piii-desktop">PiiI Desktop</h2>
+      <h3>Individual</h3>
+      <p><a href="/piii/">PiiI Desktop</a> processes your files on your computer. We do not receive your files, the values found in them, or your placeholders.</p>
+      <ul>
+        <li><strong>Vault.</strong> Original values and their placeholders are stored in an encrypted database on your computer. The key is stored on that computer too, in PiiI's data folder. Anyone who gets both can read the vault.</li>
+        <li><strong>Usage log.</strong> Each batch adds a line to a local log: time, your computer user name, the action, file types, counts, and outcome. It does not include file names, file contents, detected values, or placeholders.</li>
+        <li><strong>Telemetry.</strong> It is off by default. If you or your administrator turn it on, usage counts go to the collector that you or your administrator set.</li>
+        <li><strong>Deletion.</strong> Uninstalling the app leaves the key, vault, and log in place. Delete PiiI's data and log folders to remove them.</li>
+      </ul>
+
+      <h3>Teams</h3>
+      <p>A Teams deployment adds activity logging and a shared vault, so your organization and its administrators can see activity and restore values. Who holds the data depends on where it runs:</p>
+      <ul>
+        <li><strong>On your network, or in your cloud.</strong> Your organization holds the data and is responsible for it. We see it only if you give us access, for example for support.</li>
+        <li><strong>Hosted by 10x Studio.</strong> We process the data for your organization, on its instructions, to run and support the service. Your order or agreement sets the hosting location, retention, security, subprocessors, and any data processing terms.</li>
+      </ul>
+      <p>If you use PiiI through your employer or another organization, send privacy requests to that organization first.</p>
+
+      <h2 id="citesight">CiteSight</h2>
+      <p><a href="https://www.citesight.com">citesight.com</a> presents CiteSight, a free tool that you run yourself with your own API keys. The site is hosted on Vercel, which processes ordinary connection data such as your IP address.</p>
+      <p>When you run your own copy, we receive nothing from it. It does send data to outside services in order to work:</p>
+      <ul>
+        <li><strong>CourtListener</strong>, run by Free Law Project, receives the text submitted for citation lookup.</li>
+        <li><strong>LlamaParse</strong>, run by LlamaIndex, receives the PDFs you upload if you turn on PDF extraction.</li>
+      </ul>
+      <p>Those services handle the data under their own terms and your account with them. Check that this fits your confidentiality duties before you submit a client document. If someone else runs the copy you use, ask them how they handle your data.</p>
+
+      <h2 id="clickywin">ClickyWin</h2>
+      <p><a href="/case-studies/clicky-win/">ClickyWin</a> is a voice assistant for Windows that can see your screen. It is still in development. It is designed to work as follows when you hold the push-to-talk key:</p>
+      <ul>
+        <li>Your microphone audio goes to <strong>AssemblyAI</strong> for transcription.</li>
+        <li>Your transcript, recent conversation, and a screenshot of every connected monitor go to <strong>Anthropic</strong>.</li>
+        <li>The reply text goes to <strong>ElevenLabs</strong> to be spoken.</li>
+      </ul>
+      <p>These requests use a proxy that you deploy to your own Cloudflare account, with your own provider keys. We do not receive the audio, screenshots, or conversation. Screenshots capture whatever is visible, so close anything private before you use it.</p>
+
+      <h2>Client projects and other work we show</h2>
+      <p>Some case studies describe systems we built for clients. The client runs those systems and its privacy policy applies to them. When we handle personal data for a client during a project, we do so under our agreement with that client.</p>
+
+      <h2>GitHub</h2>
+      <p>Our open-source code is on GitHub. Issues, comments, and contributions you post there are normally public, and GitHub's own privacy statement applies. Never paste real personal data, vault keys, or client documents into an issue.</p>
+
+      <h2>How long we keep it</h2>
+      <ul>
+        <li><strong>Inquiries.</strong> For as long as we need them to respond and follow up. Ask us to delete yours at any time.</li>
+        <li><strong>Client records.</strong> For the life of the engagement, then as long as contract, tax, and legal duties require.</li>
+        <li><strong>Server logs.</strong> For the period set by our hosting provider and plan.</li>
+        <li><strong>Data in apps on your device.</strong> Until you delete it. We have no copy and cannot delete or recover it for you.</li>
+      </ul>
+
+      <h2>Security</h2>
+      <p>The site uses HTTPS, and we limit access to inquiries and client data to people who need it. No system is perfectly secure. If a breach affects your personal data, we will notify you when the law requires it.</p>
+
+      <h2>Your rights</h2>
+      <p>Wherever you live, you can ask us for a copy of the personal data we hold about you, or ask us to correct or delete it. Depending on your local law, including the GDPR, the UK GDPR, and US state privacy laws, you may also have the right to:</p>
+      <ul>
+        <li>object to or restrict our use of your data</li>
+        <li>receive your data in a portable format</li>
+        <li>withdraw consent, without affecting earlier use</li>
+        <li>appeal if we decline a request</li>
+        <li>complain to your data protection authority or attorney general</li>
+      </ul>
+      <p>Email <a href="mailto:privacy@10xstudio.dev">privacy@10xstudio.dev</a>. We may need to confirm your identity first. We will answer within the time the law sets, and we will not treat you worse for asking. An authorized agent can make a request for you with proof of permission.</p>
+
+      <h2>International visitors</h2>
+      <p>We are based in the United States, and our providers may process data there and in other countries. Those countries may have different privacy laws from yours. Where the law requires a transfer safeguard, we rely on a recognized one, such as standard contractual clauses.</p>
+
+      <h2>Children</h2>
+      <p>This site and our apps are not directed to children under 13, and we do not knowingly collect their personal data. If you believe a child has sent us data, contact us and we will delete it.</p>
+
+      <h2>Changes</h2>
+      <p>When our practices change, we will update this page and its effective date. If a change materially affects data we already hold, we will take reasonable steps to tell you before it applies.</p>
+
+      <h2>Contact</h2>
+      <p>Root of Pi LLC (10x Studio), Louisville, Kentucky, United States. <a href="mailto:privacy@10xstudio.dev">privacy@10xstudio.dev</a>. See also our <a href="/terms/">Terms &amp; Conditions</a>.</p>
+
+    </div>
+  </div>
+</Base>

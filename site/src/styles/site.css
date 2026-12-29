@@ -118,6 +118,10 @@
 .article-body code { background: var(--bone-deep); padding: 2px 6px; }
 .article-body pre { background: var(--graphite); color: var(--on-graphite); padding: 20px; overflow-x: auto; font-size: 14px; line-height: 1.55; }
 .article-body pre code { background: none; padding: 0; }
+/* Legal pages: /privacy/, /terms/, /piii/privacy-policy/ */
+.pp-body-wrap { max-width: 760px; }
+.pp-body { padding-block: 48px 80px; }
+.pp-footer-note { margin-top: 36px; font-family: var(--font-mono); font-size: var(--type-label); color: var(--graphite-soft); letter-spacing: 0.02em; }
 .article-body blockquote { margin: 32px 0; padding: 18px 0; border-top: var(--line); border-bottom: var(--line); font-family: var(--font-display); font-size: 24px; line-height: 1.3; letter-spacing: -0.015em; }
 .article-body table { width: 100%; border-collapse: collapse; margin: 0 0 24px; font-size: 16px; }
 .article-body th { font-family: var(--font-mono); font-weight: 400; font-size: var(--type-label); color: var(--graphite-soft); text-align: left; padding: 0 12px 10px 0; border-bottom: var(--line); }
