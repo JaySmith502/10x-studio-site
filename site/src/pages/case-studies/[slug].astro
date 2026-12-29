@@ -1,18 +1,18 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import Icon from '../../components/Icon.astro';
 
 export async function getStaticPaths() {
   const studies = await getCollection('case-studies', ({ data }) => !data.draft);
   return studies.map((study) => ({
-    params: { slug: study.slug },
+    params: { slug: study.id },
     props: { study },
   }));
 }
 
 const { study } = Astro.props;
-const { Content } = await study.render();
+const { Content } = await render(study);
 const { data } = study;
 
 // Variant A: illustration beside title.
@@ -22,7 +22,7 @@ const isA = data.variant === 'A';
 const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short' });
 
 // --- AEO structured data -------------------------------------------------
-const pageUrl = new URL(`/case-studies/${study.slug}/`, Astro.site ?? 'https://10xstudio.dev').toString();
+const pageUrl = new URL(`/case-studies/${study.id}/`, Astro.site ?? 'https://10xstudio.dev').toString();
 const heroAbs = data.heroImage
   ? new URL(data.heroImage, Astro.site ?? 'https://10xstudio.dev').toString()
   : undefined;
@@ -64,7 +64,6 @@ const breadcrumbSchema = {
   <article class={`cs cs--variant-${data.variant}`}>
 
     {isA ? (
-      <!-- VARIANT A — illustration beside the title on grid-bg -->
       <div class="grid-bg">
         <section class="mk-wrap cs-hero-a">
           <div class="cs-hero-a-text">
@@ -83,7 +82,6 @@ const breadcrumbSchema = {
         </section>
       </div>
     ) : (
-      <!-- VARIANT B — title full-width; heroQuote promoted above the title -->
       <div class="grid-bg">
         <section class="mk-wrap cs-hero-b">
           {data.heroQuote && (

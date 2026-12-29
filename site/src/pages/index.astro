@@ -6,7 +6,7 @@ import { getCollection } from 'astro:content';
 // Featured study first, then the rest by date.
 const FEATURED = 'data-guardian';
 const studies = (await getCollection('case-studies', ({ data }) => !data.draft))
-  .sort((a, b) => (a.slug === FEATURED ? -1 : b.slug === FEATURED ? 1 : b.data.pubDate.valueOf() - a.data.pubDate.valueOf()));
+  .sort((a, b) => (a.id === FEATURED ? -1 : b.id === FEATURED ? 1 : b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.data.title.localeCompare(b.data.title)));
 const [feat, ...rest] = studies;
 ---
 <Base title="10x Studio - AI-native software for businesses with real complexity" active="home">
@@ -138,14 +138,14 @@ const [feat, ...rest] = studies;
         </div>
         <div class="work">
           {feat && (
-            <a class="feat" href={`/case-studies/${feat.slug}/`}>
+            <a class="feat" href={`/case-studies/${feat.id}/`}>
               {feat.data.heroImage && <img src={feat.data.heroImage} alt="" width="1254" height="1254" loading="lazy" />}
               <div><span class="dim">{feat.data.industry}</span><h3>{feat.data.title}</h3></div>
             </a>
           )}
           <div class="rows">
             {rest.slice(0, 3).map((s) => (
-              <a class="row" href={`/case-studies/${s.slug}/`}>
+              <a class="row" href={`/case-studies/${s.id}/`}>
                 {s.data.heroImage && <img src={s.data.heroImage} alt="" width="88" height="88" loading="lazy" />}
                 <div><span class="dim">{s.data.industry}</span><h3>{s.data.title}</h3></div>
               </a>

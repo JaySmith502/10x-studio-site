@@ -1,7 +1,9 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 const blog = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '[^_]*.md', base: './src/content/blog' }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -16,7 +18,7 @@ const blog = defineCollection({
 });
 
 const caseStudies = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '[^_]*.md', base: './src/content/case-studies' }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -46,7 +48,7 @@ const caseStudies = defineCollection({
 // Article + FAQPage + BreadcrumbList schema from this same frontmatter (single
 // source of truth, so visible content and structured data never drift).
 const guides = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '[^_]*.md', base: './src/content/guides' }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
