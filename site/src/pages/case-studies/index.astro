@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 import Icon from '../../components/Icon.astro';
 
 const studies = (await getCollection('case-studies', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.data.title.localeCompare(b.data.title));
 
 const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short' });
 ---
@@ -36,7 +36,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month:
 
       <div class="cs-list">
         {studies.map((s) => (
-          <a href={`/case-studies/${s.slug}/`} class="cs-list-item">
+          <a href={`/case-studies/${s.id}/`} class="cs-list-item">
             <div class="cs-list-art">
               {s.data.heroImage && (
                 <img src={s.data.heroImage} alt={`${s.data.client} illustration`} width="1254" height="1254" loading="lazy" />

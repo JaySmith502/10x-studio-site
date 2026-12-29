@@ -22,7 +22,7 @@ Primary brand (separate site): `10xvelocity.ai`. The two are deliberately
 
 ## Tech stack
 
-- **Framework:** Astro 5 (static-first, zero JS shipped per page by default)
+- **Framework:** Astro 7 (static-first, zero JS shipped per page by default)
 - **Content:** Astro content collections (`blog`, `case-studies`)
 - **Styling:** plain CSS; tokens in `site/src/styles/tokens/`, spec in `DESIGN.md`
 - **Hosting:** **Cloudflare Workers** (live at `10xstudio.dev`). Production config
@@ -75,8 +75,8 @@ Primary brand (separate site): `10xvelocity.ai`. The two are deliberately
 │       │   ├── Nav.astro             ← top nav, 5 links + Start a project CTA
 │       │   ├── Footer.astro          ← graphite footer: wordmark + 3 link cols + meta line
 │       │   ├── Icon.astro            ← inline SVG icons (replaces Lucide runtime)
+│       ├── content.config.ts         ← Zod schemas + loaders for blog, case-studies, guides
 │       ├── content/
-│       │   ├── config.ts             ← Zod schemas for blog + case-studies
 │       │   ├── blog/                 ← engineering/case-study journal essays
 │       │   └── case-studies/         ← LIVE case studies (one .md per study)
 │       ├── layouts/
@@ -275,7 +275,7 @@ build fails for those reasons.
 
 ## Content collection schemas
 
-Defined in `site/src/content/config.ts`. Don't modify without updating the
+Defined in `site/src/content.config.ts`. Don't modify without updating the
 case-study-from-repo skill's template at
 `.claude/skills/case-study-from-repo/templates/case-study.md.tmpl`.
 
@@ -335,7 +335,7 @@ duration), ruled metrics band, narrative + sticky aside, CTA band.
 | `site/src/styles/site.css` | Shared components only; page styles live in each page's scoped `<style>` |
 | `site/src/components/Icon.astro` | Adding new icons (paste Lucide path data) |
 | `site/src/layouts/Base.astro` | Head meta, OG, canonical, JSON-LD |
-| `site/src/content/config.ts` | Content collection schemas (rare) |
+| `site/src/content.config.ts` | Content collection schemas (rare) |
 | `.claude/skills/case-study-from-repo/SKILL.md` | Skill behavior (rare) |
 
 ---

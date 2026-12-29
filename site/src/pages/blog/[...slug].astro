@@ -1,23 +1,23 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import Icon from '../../components/Icon.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
   return posts.map((post) => ({
-    params: { slug: post.slug },
+    params: { slug: post.id },
     props: { post },
   }));
 }
 
 const { post } = Astro.props;
-const { Content } = await post.render();
+const { Content } = await render(post);
 const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 const kindLabel: Record<string, string> = { essay: 'Essay', 'case-study': 'Case study', note: 'Note' };
 
 // --- AEO structured data -------------------------------------------------
-const postUrl = new URL(`/blog/${post.slug}/`, Astro.site ?? 'https://10xstudio.dev').toString();
+const postUrl = new URL(`/blog/${post.id}/`, Astro.site ?? 'https://10xstudio.dev').toString();
 const blogSchema = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",

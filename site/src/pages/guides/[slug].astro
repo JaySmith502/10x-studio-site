@@ -1,22 +1,22 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
   const guides = await getCollection('guides', ({ data }) => !data.draft);
   return guides.map((guide) => ({
-    params: { slug: guide.slug },
+    params: { slug: guide.id },
     props: { guide },
   }));
 }
 
 const { guide } = Astro.props;
-const { Content } = await guide.render();
+const { Content } = await render(guide);
 const { data } = guide;
 
 const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-const pageUrl = new URL(`/guides/${guide.slug}/`, Astro.site ?? 'https://10xstudio.dev').toString();
+const pageUrl = new URL(`/guides/${guide.id}/`, Astro.site ?? 'https://10xstudio.dev').toString();
 
 // --- AEO structured data: Article + FAQPage + BreadcrumbList ---------------
 const articleSchema = {

@@ -4,7 +4,7 @@ import Icon from '../../components/Icon.astro';
 import { getCollection } from 'astro:content';
 
 const guides = (await getCollection('guides', ({ data }) => !data.draft))
-  .sort((a, b) => (b.data.updatedDate ?? b.data.pubDate).valueOf() - (a.data.updatedDate ?? a.data.pubDate).valueOf());
+  .sort((a, b) => (b.data.updatedDate ?? b.data.pubDate).valueOf() - (a.data.updatedDate ?? a.data.pubDate).valueOf() || a.data.title.localeCompare(b.data.title));
 
 const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
@@ -35,7 +35,7 @@ const collectionSchema = {
   <div class="mk-wrap">
     <section class="index-list">
       {guides.map((guide) => (
-        <a href={`/guides/${guide.slug}/`} class="index-row">
+        <a href={`/guides/${guide.id}/`} class="index-row">
           <div class="index-row-meta">
             <span class="dim">Guide</span>
             <span class="dim">·</span>
