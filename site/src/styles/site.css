@@ -11,6 +11,14 @@
 /* The drafting grid: 12 drawn columns behind heroes. */
 .grid-bg { background-image: repeating-linear-gradient(to right, var(--grid-line) 0 1px, transparent 1px calc(100% / 12)); }
 
+/* ---------- Skip link ---------- */
+.skip-link { position: fixed; top: 8px; left: var(--gutter); z-index: 100; padding: 12px 18px; background: var(--highlighter); color: var(--graphite); border: var(--line); font-weight: 600; }
+.skip-link:not(:focus) { width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#main-content:focus { outline: none; }
+
+/* Buttons that sit in running text (cookie settings) */
+button[data-cc] { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
 /* ---------- Type ---------- */
 .mk-h1 { color: var(--text-strong); font-weight: 800; font-size: var(--type-display); line-height: 1.04; letter-spacing: -0.04em; }
 .mk-h2 { color: var(--text-strong); font-weight: 800; font-size: var(--type-headline); line-height: 0.98; letter-spacing: -0.035em; max-width: 18ch; }
@@ -31,7 +39,7 @@
   display: inline-flex; align-items: center; gap: 12px;
   font: 600 16px/1 var(--font-body); padding: 15px 22px;
   border: var(--line); border-radius: 0; background: transparent; color: var(--graphite);
-  text-decoration: none; cursor: pointer; white-space: nowrap;
+  text-decoration: none; cursor: pointer;
   transition: background-color var(--dur), color var(--dur), border-color var(--dur);
 }
 .mk-btn:hover { background: var(--highlighter); color: var(--graphite); }
@@ -81,13 +89,13 @@
 .mk-footer-cols { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; }
 .mk-footer .mk-logo { color: var(--on-graphite); font-size: 26px; }
 .mk-footer-blurb { margin-top: 16px; max-width: 34ch; font-size: 15px; line-height: 1.6; color: var(--on-graphite-soft); }
-.mk-footer-cols h4 { font-family: var(--font-mono); font-weight: 400; font-size: var(--type-label); color: var(--on-graphite-soft); margin-bottom: 16px; }
+.mk-footer-cols h2 { font-family: var(--font-mono); font-weight: 400; font-size: var(--type-label); color: var(--on-graphite-soft); margin-bottom: 16px; }
 .mk-footer-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .mk-footer-cols a { font-size: 15px; color: var(--on-graphite); text-decoration: none; }
 .mk-footer-cols a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .mk-footer-meta { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--on-graphite-rule); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: var(--font-mono); font-size: var(--type-label); color: var(--on-graphite-soft); }
-.mk-footer-meta a { text-decoration: none; }
-.mk-footer-meta a:hover { text-decoration: underline; }
+.mk-footer-meta a, .mk-footer-meta button { text-decoration: none; }
+.mk-footer-meta a:hover, .mk-footer-meta button:hover { text-decoration: underline; }
 .mk-footer :focus-visible { outline-color: var(--on-graphite); }
 
 /* ---------- CTA band (inverse field, closes most pages) ---------- */
@@ -116,6 +124,7 @@
 .article-body a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .article-body a:hover { background: var(--highlighter); }
 .article-body code { background: var(--bone-deep); padding: 2px 6px; }
+.article-body td code { overflow-wrap: anywhere; } /* long identifiers must not force tables to scroll on phones */
 .article-body pre { background: var(--graphite); color: var(--on-graphite); padding: 20px; overflow-x: auto; font-size: 14px; line-height: 1.55; }
 .article-body pre code { background: none; padding: 0; }
 /* Legal pages: /privacy/, /terms/, /piii/privacy-policy/ */
@@ -126,8 +135,8 @@
 .article-body table { width: 100%; border-collapse: collapse; margin: 0 0 24px; font-size: 16px; }
 .article-body th { font-family: var(--font-mono); font-weight: 400; font-size: var(--type-label); color: var(--graphite-soft); text-align: left; padding: 0 12px 10px 0; border-bottom: var(--line); }
 .article-body td { padding: 12px 12px 12px 0; border-bottom: var(--line-soft); vertical-align: top; }
-.article-aside { position: sticky; top: 96px; display: grid; gap: 0; border: var(--line); }
-.aside-block { padding: 20px; border-top: var(--line); }
+.article-aside { position: sticky; top: 96px; display: grid; gap: 0; min-width: 0; border: var(--line); }
+.aside-block { min-width: 0; padding: 20px; border-top: var(--line); }
 .aside-block:first-child { border-top: 0; }
 .aside-lbl { font-family: var(--font-mono); font-size: var(--type-label); color: var(--graphite-soft); margin-bottom: 12px; }
 .aside-tags { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -151,6 +160,8 @@
   .spec thead { display: none; }
   .spec tr { display: block; padding: 20px 0; border-bottom: var(--line-soft); }
   .spec td { display: block; padding: 4px 0; border: 0; }
+  /* The header row is hidden here, so cells carry their own column label. */
+  .spec td[data-label]::before { content: attr(data-label); display: block; font-family: var(--font-mono); font-size: var(--type-label); color: var(--graphite-soft); }
   .mk-footer-cols { grid-template-columns: 1fr 1fr; }
   .mk-footer-cols > div:first-child { grid-column: 1 / -1; }
   .article-body-wrap { grid-template-columns: minmax(0, 1fr); gap: 48px; }

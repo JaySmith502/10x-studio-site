@@ -1,6 +1,6 @@
 /* 10x Studio base / reset. */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; } /* clears the 73px sticky nav */
 body {
   margin: 0;
   font-family: var(--font-body);

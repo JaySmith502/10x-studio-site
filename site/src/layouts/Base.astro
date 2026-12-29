@@ -81,9 +81,10 @@ const ogImageAbs = new URL(ogImage ?? '/assets/og-image.png', Astro.site ?? 'htt
   ))}
 </head>
 <body class="mk">
-  <p class="mk-rename">Root of Pi is now 10x Studio</p>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <aside class="mk-rename" aria-label="Announcement">Root of Pi is now 10x Studio</aside>
   <Nav active={active} />
-  <main>
+  <main id="main-content" tabindex="-1">
     <slot />
   </main>
   <Footer />

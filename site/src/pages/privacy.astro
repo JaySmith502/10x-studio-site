@@ -25,9 +25,9 @@ import Base from '../layouts/Base.astro';
       <p>10x Studio is a software studio operated by Root of Pi LLC, based in Louisville, Kentucky, United States. "We" and "us" mean Root of Pi LLC. For the personal data described in this policy as collected by us, we decide how and why it is used. Contact us at <a href="mailto:privacy@10xstudio.dev">privacy@10xstudio.dev</a>.</p>
 
       <h2>Which policy applies</h2>
-      <table>
+      <table aria-label="What each product sends us">
         <thead>
-          <tr><th>Product</th><th>Type</th><th>Does your content reach us?</th></tr>
+          <tr><th scope="col">Product</th><th scope="col">Type</th><th scope="col">Does your content reach us?</th></tr>
         </thead>
         <tbody>
           <tr><td>10xstudio.dev</td><td>Website</td><td>Yes, what you submit in the contact form</td></tr>
@@ -49,15 +49,15 @@ import Base from '../layouts/Base.astro';
       <p>Cloudflare hosts this site. Like any web host, it processes your IP address, browser type, requested pages, and request times to deliver the site and block abuse. We can see operational logs and errors from the service that handles the form. We may also use Cloudflare Turnstile on the form to tell people from bots. When it is active, Cloudflare processes your IP address and browser signals.</p>
 
       <h3>Cookies and similar storage</h3>
-      <p>The site sets one cookie of its own, <code>cc_cookie</code>, which remembers your cookie choices for about six months. Cloudflare may set strictly necessary security cookies. We run no analytics, advertising, or cross-site tracking cookies today. If we add analytics, it will stay off until you opt in. Change your choice at any time with <a href="#" data-cc="show-preferencesModal">Cookie settings</a>.</p>
+      <p>The site sets one cookie of its own, <code>cc_cookie</code>, which remembers your cookie choices for about six months. Cloudflare may set strictly necessary security cookies. We run no analytics, advertising, or cross-site tracking cookies today. If we add analytics, it will stay off until you opt in. Change your choice at any time with <button type="button" data-cc="show-preferencesModal">Cookie settings</button>.</p>
 
       <h3>Content from other hosts</h3>
       <p>The confirmation page after the contact form loads a globe graphic from the jsDelivr content delivery network, which receives your IP address and browser details. It does not receive your form submission. Links to GitHub and other sites take you to services with their own policies.</p>
 
       <h2>How we use it, and our legal basis</h2>
-      <table>
+      <table aria-label="Purposes and legal bases">
         <thead>
-          <tr><th>Purpose</th><th>Legal basis, where the law requires one</th></tr>
+          <tr><th scope="col">Purpose</th><th scope="col">Legal basis, where the law requires one</th></tr>
         </thead>
         <tbody>
           <tr><td>Reply to you, scope work, and prepare a quote</td><td>Steps taken at your request before a contract, and our legitimate interest in answering inquiries</td></tr>
