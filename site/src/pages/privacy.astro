@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 ---
 <Base
   title="Privacy Policy - 10x Studio"
-  description="What 10x Studio collects through this site and through PiiI, CiteSight and ClickyWin, where it goes, and how to have it deleted."
+  description="What 10x Studio collects through this site and through PiiI and ClickyWin, where it goes, and how to have it deleted."
 >
   <header class="article-hero">
     <div class="mk-wrap article-hero-inner">
@@ -19,7 +19,7 @@ import Base from '../layouts/Base.astro';
   <div class="mk-wrap pp-body-wrap">
     <div class="article-body pp-body">
 
-      <p>This policy covers 10xstudio.dev, our project inquiries, and the apps we publish and link to from this site. The short version: we collect what you send us through the contact form, we use it to reply, and we do not sell it. Our apps are built to keep your data on your own machine, and the exceptions are listed below by app.</p>
+      <p>This policy covers 10xstudio.dev, our project inquiries, and the apps listed below. The short version: we collect what you send us through the contact form, we use it to reply, and we do not sell it. Our apps are built to keep your data on your own machine, and the exceptions are listed below by app.</p>
 
       <h2>Who we are</h2>
       <p>10x Studio is a software studio operated by Root of Pi LLC, based in Louisville, Kentucky, United States. "We" and "us" mean Root of Pi LLC. For the personal data described in this policy as collected by us, we decide how and why it is used. Contact us at <a href="mailto:privacy@10xstudio.dev">privacy@10xstudio.dev</a>.</p>
@@ -34,10 +34,10 @@ import Base from '../layouts/Base.astro';
           <tr><td><a href="#piii-chrome">PiiI for Chrome</a></td><td>Free, open source</td><td>No</td></tr>
           <tr><td><a href="#piii-desktop">PiiI Desktop, Individual</a></td><td>Free, proprietary</td><td>No</td></tr>
           <tr><td><a href="#piii-desktop">PiiI Desktop, Teams</a></td><td>Commercial</td><td>Only if you choose hosting by 10x Studio, or give us access for support</td></tr>
-          <tr><td><a href="#citesight">CiteSight</a></td><td>Free, open source, self-hosted</td><td>No, when you run your own copy</td></tr>
-          <tr><td><a href="#clickywin">ClickyWin</a></td><td>Open source, in development</td><td>No, when you run your own copy</td></tr>
+          <tr><td><a href="#clickywin">ClickyWin</a></td><td>Open source, archived</td><td>No, when you run your own copy</td></tr>
         </tbody>
       </table>
+      <p>CiteSight is a separate tool, and this policy does not cover it or citesight.com. We link to it from this site as an example of our work.</p>
       <p>If a signed agreement between you and us covers the same data, that agreement controls where the two conflict.</p>
 
       <h2>What this website collects</h2>
@@ -100,17 +100,8 @@ import Base from '../layouts/Base.astro';
       </ul>
       <p>If you use PiiI through your employer or another organization, send privacy requests to that organization first.</p>
 
-      <h2 id="citesight">CiteSight</h2>
-      <p><a href="https://www.citesight.com">citesight.com</a> presents CiteSight, a free tool that you run yourself with your own API keys. The site is hosted on Vercel, which processes ordinary connection data such as your IP address.</p>
-      <p>When you run your own copy, we receive nothing from it. It does send data to outside services in order to work:</p>
-      <ul>
-        <li><strong>CourtListener</strong>, run by Free Law Project, receives the text submitted for citation lookup.</li>
-        <li><strong>LlamaParse</strong>, run by LlamaIndex, receives the PDFs you upload if you turn on PDF extraction.</li>
-      </ul>
-      <p>Those services handle the data under their own terms and your account with them. Check that this fits your confidentiality duties before you submit a client document. If someone else runs the copy you use, ask them how they handle your data.</p>
-
       <h2 id="clickywin">ClickyWin</h2>
-      <p><a href="/case-studies/clicky-win/">ClickyWin</a> is a voice assistant for Windows that can see your screen. It is still in development, and not all of the connections below are built yet. The finished app is designed to work as follows when you hold the push-to-talk key:</p>
+      <p><a href="/case-studies/clicky-win/">ClickyWin</a> is a voice assistant for Windows that can see your screen. The project is archived, and not all of the connections below were built. If you have a copy, it was designed to work as follows when you hold the push-to-talk key:</p>
       <ul>
         <li>Your microphone audio goes to <strong>AssemblyAI</strong> for transcription.</li>
         <li>Your transcript, recent conversation, and a screenshot of every connected monitor go to <strong>Anthropic</strong>.</li>
