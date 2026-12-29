@@ -401,7 +401,9 @@ These are intentional gaps the operator is aware of. Don't surprise-fix them.
   `Article` + `FAQPage` + `BreadcrumbList` schema. Tier 3 Journal posts and a
   backlog/cadence plan live in `seo/content-calendar.md`. A monthly AEO visibility
   probe runs as a scheduled task (`aeo-citation-probe`).
-- **Privacy / Terms** footer links go nowhere — the site is live, so write these soon.
+- **Privacy / Terms** live at `/privacy/` and `/terms/` (Dec 2026). Update both when
+  an app is added or its data flow changes. `/piii/privacy-policy/` stays: it is the
+  extension's own policy.
 - **`hello@10xstudio.dev`** has no mail forwarding configured yet.
 - **About page principle quote** (*"If you can't explain why the software did
   something, you don't have a product — you have a liability."*) is borrowed
