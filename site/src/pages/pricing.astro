@@ -136,7 +136,7 @@ const faqSchema = {
       <span class="part-no">02</span>
       <div class="part-body">
         <h2 class="mk-h2">Three price ranges, set by scope.</h2>
-        <table class="spec pricing-tiers">
+        <table class="spec pricing-tiers" aria-label="Project price ranges">
           <thead>
             <tr>
               <th scope="col">Range</th>
@@ -148,8 +148,8 @@ const faqSchema = {
             {tiers.map((t) => (
               <tr>
                 <td>{t.range}</td>
-                <td>{t.label}</td>
-                <td>{t.body}</td>
+                <td data-label="Type">{t.label}</td>
+                <td data-label="What it covers">{t.body}</td>
               </tr>
             ))}
           </tbody>

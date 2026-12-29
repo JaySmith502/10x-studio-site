@@ -43,9 +43,9 @@ import Base from '../../layouts/Base.astro';
       <p>This request is a one-way download of the model to your device. It contains none of your prompts, none of your files, and none of your personal data. We do not receive anything from it; we do not operate any server that your content is sent to, at any point.</p>
 
       <h2>What is stored, and where</h2>
-      <table>
+      <table aria-label="What PiiI stores and where">
         <thead>
-          <tr><th>Item</th><th>Where</th><th>Contains your PII?</th></tr>
+          <tr><th scope="col">Item</th><th scope="col">Where</th><th scope="col">Contains your PII?</th></tr>
         </thead>
         <tbody>
           <tr>
@@ -71,9 +71,9 @@ import Base from '../../layouts/Base.astro';
       <p>None. PiiI does not collect personal or sensitive user data on any server, does not sell or transfer user data to third parties, does not use your data for advertising or creditworthiness, and does not use it for any purpose unrelated to the single purpose described here. There are no analytics, trackers, or telemetry of any kind.</p>
 
       <h2>Permissions and why they are needed</h2>
-      <table>
+      <table aria-label="Browser permissions and why PiiI needs them">
         <thead>
-          <tr><th>Permission</th><th>Why</th></tr>
+          <tr><th scope="col">Permission</th><th scope="col">Why</th></tr>
         </thead>
         <tbody>
           <tr><td><code>storage</code></td><td>Save your allow-list, alias map, and the local audit log on your device.</td></tr>

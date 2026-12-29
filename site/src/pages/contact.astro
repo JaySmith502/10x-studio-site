@@ -40,31 +40,33 @@ import Icon from '../components/Icon.astro';
             <label>Don't fill this out: <input name="bot-field" /></label>
           </p>
 
+          <p class="form-note">Fields marked <span class="req">*</span> are required.</p>
+
           <div class="row-2">
             <label class="field">
-              <span class="lbl">Name</span>
-              <input type="text" name="name" placeholder="Jordan Reyes" required />
+              <span class="lbl">Name <span class="req" aria-hidden="true">*</span></span>
+              <input type="text" name="name" autocomplete="name" placeholder="Jordan Reyes" required />
             </label>
             <label class="field">
-              <span class="lbl">Work email</span>
-              <input type="email" name="email" placeholder="you@company.com" required />
+              <span class="lbl">Work email <span class="req" aria-hidden="true">*</span></span>
+              <input type="email" name="email" autocomplete="email" placeholder="you@company.com" required />
             </label>
           </div>
 
           <label class="field">
             <span class="lbl">Company</span>
-            <input type="text" name="company" placeholder="Acme Corp" />
+            <input type="text" name="company" autocomplete="organization" placeholder="Acme Corp" />
           </label>
 
-          <label class="field">
-            <span class="lbl">What are you trying to build, and why?</span>
-            <textarea name="brief" placeholder="We're replatforming our customer portal because intake is buried in spreadsheets and three apps. We want AI handling first-pass document review and routing…"></textarea>
-            <span class="hint">A few sentences is plenty. We'll dig in on the call.</span>
-          </label>
+          <div class="field">
+            <label class="lbl" for="brief">What are you trying to build, and why?</label>
+            <textarea id="brief" name="brief" aria-describedby="brief-hint" placeholder="We're replatforming our customer portal because intake is buried in spreadsheets and three apps. We want AI handling first-pass document review and routing…"></textarea>
+            <span class="hint" id="brief-hint">A few sentences is plenty. We'll dig in on the call.</span>
+          </div>
 
           <div class="row-2">
             <label class="field">
-              <span class="lbl">Desired timeline</span>
+              <span class="lbl">Desired timeline <span class="req" aria-hidden="true">*</span></span>
               <select name="timeline" required>
                 <option value="" disabled selected>Select…</option>
                 <option>ASAP</option>
@@ -75,7 +77,7 @@ import Icon from '../components/Icon.astro';
               </select>
             </label>
             <label class="field">
-              <span class="lbl">Budget range</span>
+              <span class="lbl">Budget range <span class="req" aria-hidden="true">*</span></span>
               <select name="budget" required>
                 <option value="" disabled selected>Select…</option>
                 <option>Under $25K</option>
@@ -88,11 +90,11 @@ import Icon from '../components/Icon.astro';
             </label>
           </div>
 
-          <label class="field">
-            <span class="lbl">Systems it needs to integrate with</span>
-            <input type="text" name="integrations" placeholder="HubSpot, Stripe, Shopify, internal API, etc." />
-            <span class="hint">Optional.</span>
-          </label>
+          <div class="field">
+            <label class="lbl" for="integrations">Systems it needs to integrate with</label>
+            <input type="text" id="integrations" name="integrations" aria-describedby="integrations-hint" placeholder="HubSpot, Stripe, Shopify, internal API, etc." />
+            <span class="hint" id="integrations-hint">Optional.</span>
+          </div>
 
           <div class="submit-row">
             <button type="submit" class="mk-btn mk-btn--primary mk-btn--lg">
@@ -188,6 +190,18 @@ import Icon from '../components/Icon.astro';
     font-size: var(--type-label);
     letter-spacing: 0.02em;
     color: var(--graphite-soft);
+  }
+  .form-note {
+    font-size: 15px;
+    color: var(--graphite-soft);
+  }
+  .req {
+    color: var(--error);
+    font-weight: 700;
+  }
+  .contact-form ::placeholder {
+    color: var(--graphite-soft);
+    opacity: 1;
   }
   .field input,
   .field select,

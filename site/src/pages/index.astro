@@ -116,14 +116,14 @@ const [feat, ...rest] = studies;
       <span class="part-no">01</span>
       <div class="part-body">
         <h2 class="mk-h2">What we build, and what it replaces.</h2>
-        <table class="spec builds">
+        <table class="spec builds" aria-label="What we build and what it replaces">
           <thead><tr><th scope="col">Build</th><th scope="col">Replaces</th><th scope="col">Ships with</th></tr></thead>
           <tbody>
-            <tr><td><a href="/services/#web">Custom web platforms</a></td><td class="old">A brochure site and manual follow-up</td><td>Portals, intake flows, role-based access, CRM sync</td></tr>
-            <tr><td><a href="/services/#ecom">Ecommerce &amp; product platforms</a></td><td class="old">A cart bolted to a spreadsheet</td><td>Catalog, configurable products, checkout, fulfillment rules</td></tr>
-            <tr><td><a href="/services/#ops">Internal business tools</a></td><td class="old">Load-bearing spreadsheets and shared inboxes</td><td>Dashboards, approvals, job tracking, reporting</td></tr>
-            <tr><td><a href="/services/#ai">AI workflow tools</a></td><td class="old">Copy-pasting into a chatbot</td><td>Intake triage, document review, search over your own knowledge</td></tr>
-            <tr><td><a href="/services/#auto">Integrations &amp; automation</a></td><td class="old">Re-keying data between apps</td><td>API sync, notifications, payment workflows</td></tr>
+            <tr><td><a href="/services/#web">Custom web platforms</a></td><td class="old" data-label="Replaces">A brochure site and manual follow-up</td><td data-label="Ships with">Portals, intake flows, role-based access, CRM sync</td></tr>
+            <tr><td><a href="/services/#ecom">Ecommerce &amp; product platforms</a></td><td class="old" data-label="Replaces">A cart bolted to a spreadsheet</td><td data-label="Ships with">Catalog, configurable products, checkout, fulfillment rules</td></tr>
+            <tr><td><a href="/services/#ops">Internal business tools</a></td><td class="old" data-label="Replaces">Load-bearing spreadsheets and shared inboxes</td><td data-label="Ships with">Dashboards, approvals, job tracking, reporting</td></tr>
+            <tr><td><a href="/services/#ai">AI workflow tools</a></td><td class="old" data-label="Replaces">Copy-pasting into a chatbot</td><td data-label="Ships with">Intake triage, document review, search over your own knowledge</td></tr>
+            <tr><td><a href="/services/#auto">Integrations &amp; automation</a></td><td class="old" data-label="Replaces">Re-keying data between apps</td><td data-label="Ships with">API sync, notifications, payment workflows</td></tr>
           </tbody>
         </table>
       </div>
